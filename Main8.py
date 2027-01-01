@@ -230,13 +230,17 @@ def setup_ui():
         unsafe_allow_html=True,
     )
 
-    with st.expander("[+] SAMPLE TARGET COORDINATES"):
+    with st.expander("// RECON TARGET BANK // EXAMPLE EQUATIONS"):
         st.markdown(
             '- **Algebra:** `"Solve 2x² + 5x − 3 = 0"`\n'
             '- **Calculus:** `"Derivative of sin(x²) + ln(x)"`\n'
             '- **Geometry:** `"Area of triangle (0,0),(3,4),(6,0)"`\n'
-            '- **Probability:** `"P(sum=7 with two dice)"`'
+            '- **Probability:** `"P(sum=7 with two dice)"`\n'
+            '- **Algebra (Systems):** `"Solve the system: 3x + 2y = 16 and 5x − y = 18"`\n'
+            '- **Trigonometry:** `"Find exact value of sin(75°) + cos(15°)"`\n'
+            '- **Statistics:** `"Find mean, median, and standard deviation of [12, 15, 18, 22, 28]"`'
         )
+
 
     st.session_state.setdefault("history", [])
     st.session_state.setdefault("k", 0)
