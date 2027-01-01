@@ -60,6 +60,7 @@ REAPER-1 is an autonomous mathematical firing-solution engine built with **Strea
    * `GROQ8.py`
    * `requirements.txt`
    * `README.md`
+   * `.streamlit/config.toml`
 2. Go to [share.streamlit.io](https://streamlit.io) and click **New app**.
 3. Select your GitHub repository and set **Main file path** to `Main8.py`.
 4. Open **Advanced settings → Secrets**, paste your API key in TOML format, and click **Deploy**:
