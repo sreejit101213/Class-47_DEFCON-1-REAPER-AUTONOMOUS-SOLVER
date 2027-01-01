@@ -2,6 +2,7 @@
 # The AI call lives in GROQ8.py
 from GROQ8 import generate_response
 
+import streamlit.components.v1 as components
 import html as html_lib
 import io
 import re
@@ -245,18 +246,49 @@ def setup_ui():
     st.session_state.setdefault("history", [])
     st.session_state.setdefault("k", 0)
 
-    c1, c2 = st.columns([1, 2])
-    if c1.button("[X] PURGE LOGS"):
+    c1, c2 = st.columns([1.3, 2])
+    if c1.button(r"\[X\] PURGE LOGS", use_container_width=True):
         st.session_state.history = []
         st.rerun()
 
     if st.session_state.history:
         c2.download_button(
-            "[v] EXPORT TELEMETRY",
+            r"\[V\] EXPORT TELEMETRY",
             export_txt(st.session_state.history),
             "REAPER1_COMBAT_LOGS.txt",
             "text/plain",
+            use_container_width=True,
         )
+
+    components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            if (doc._reaperHotkeysBound) return;
+            doc._reaperHotkeysBound = true;
+
+            doc.addEventListener("keydown", function(e) {
+                const tag = (e.target.tagName || "").toLowerCase();
+                if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                const key = e.key.toLowerCase();
+                const buttons = Array.from(doc.querySelectorAll("button"));
+
+                if (key === "x") {
+                    const purgeBtn = buttons.find(b => b.innerText.includes("PURGE LOGS"));
+                    if (purgeBtn) purgeBtn.click();
+                } else if (key === "v") {
+                    const exportBtn = buttons.find(b => b.innerText.includes("EXPORT TELEMETRY"));
+                    if (exportBtn) exportBtn.click();
+                }
+            });
+        })();
+        </script>
+        """,
+        height=0,
+    )
 
     with st.form("math_form", clear_on_submit=True):
         q = st.text_area(
